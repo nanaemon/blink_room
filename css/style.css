@@ -1,0 +1,171 @@
+body {
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  background: #0f1115;
+  color: rgba(255, 255, 255, 0.92);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 画面全体のレイアウト = 中央配置 */
+.stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+}
+
+/* タイトル */
+.intro {
+  position: fixed;
+  inset: 0;
+  background: #0f1115;
+
+  display: grid;
+  place-items: center;
+
+  text-align: center;
+  z-index: 10;
+  cursor: pointer;
+
+  transition: opacity 2.4s ease;
+}
+
+.intro-title h1 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.35em;
+  font-size: 26px;
+  transform: translateY(-200px);
+}
+
+.intro-title p{
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.25em;
+  transform: translateY(-120px);
+}
+
+/* 額縁部分 */
+.art {
+  width: min(420px, 92vw);
+  aspect-ratio: 1 / 1;
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+
+  /* a little depth */
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.38);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* 背景 */
+.bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  /* slight zoom to avoid edges on scale */
+  transform: scale(1.03);
+  transition: opacity 700ms ease;
+  opacity: 1;
+}
+
+/* 女性 */
+.woman {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;      /* keep illustration safe */
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+/* オーバーレイ */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 18, 28, 0.30);
+  opacity: 0;
+  transition: opacity 600ms ease;
+  pointer-events: none;
+}
+
+/* 雨の描画 */
+.rain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 600ms ease;
+  pointer-events: none;
+}
+
+/* ---- text ---- */
+.text {
+  margin: 18px 0 12px;
+  width: min(420px, 92vw);
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.8;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+/* ---- 切り替えボタン ---- */
+.mode-btn {
+  width: min(240px, 80vw);
+  min-height: 48px;
+  padding: 12px 18px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  font-size: 14px;
+  letter-spacing: 0.06em;
+
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+
+  cursor: pointer;
+  user-select: none;
+
+  /* subtle glass */
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+
+  transition: transform 120ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.mode-btn:active {
+  transform: translateY(1px);
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.mode-btn:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.65);
+  outline-offset: 4px;
+}
+
+/* スマホ用 */
+@media (max-width: 360px) {
+  .art { border-radius: 18px; }
+  .text { font-size: 13px; }
+  .mode-btn { font-size: 13px; }
+}
+
+/* 視差効果を減らす */
+@media (prefers-reduced-motion: reduce) {
+  .bg, .overlay, .rain, .mode-btn {
+    transition: none !important;
+  }
+  .mode-btn:active { transform: none; }
+}

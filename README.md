@@ -1,5 +1,6 @@
 # ①課題名
 BLINK ROOM
+<img width="548" height="614" alt="Screenshot" src="https://github.com/user-attachments/assets/4ea44e70-6815-4608-8842-aca1bcddd47b" />
 
 ## ②課題内容（どんな作品か）
 BLINK ROOM は、画面を「操作する」のではなく、一つの部屋に“入る”体験を目的としたアプリ。
@@ -17,6 +18,7 @@ BLINK ROOM は、画面を「操作する」のではなく、一つの部屋に
 ユーザーは明確な目的やゴールを持たず、ただその空間に留まることを想定している。
 
 ## ③アプリのデプロイURL
+https://nanaemon.github.io/blink_room/
 
 ## ④アプリのログイン用IDまたはPassword（ある場合）
 なし
